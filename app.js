@@ -65,9 +65,22 @@
     return span;
   }
 
+  // Pasted text often carries invisibles: zero-width chars, BOM, soft hyphens (which would split a word
+  // into two for the syllabifier), odd Unicode spaces and indentation. The result drops them; the input keeps them.
+  function clean(text) {
+    return text
+      .replace(/[­᠎​-‏‪-‮⁠-⁤⁦-⁩﻿]/g, '')
+      .replace(/[   -   　]/g, ' ')
+      .replace(/\r\n?/g, '\n')
+      .split('\n')
+      .map((line) => line.trim())
+      .join('\n')
+      .replace(/^\n+|\n+$/g, '');
+  }
+
   // Words (including v+word pairs) go into nowrap spans so lines never break at a syllable hyphen.
   function render() {
-    const parts = Sylab.syllabifyParts(input.value, { joinSingleLetterVowels: joinVowels.checked });
+    const parts = Sylab.syllabifyParts(clean(input.value), { joinSingleLetterVowels: joinVowels.checked });
     plainOutput = parts.map((p) => p.text).join('');
 
     const fragment = document.createDocumentFragment();
