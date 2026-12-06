@@ -23,9 +23,23 @@
   const output = document.getElementById('output');
   const joinVowels = document.getElementById('join-vowels');
   const copyButton = document.getElementById('copy');
-  const clearButton = document.getElementById('clear');
+  const toast = document.getElementById('toast');
 
   let plainOutput = '';
+  let toastTimer = 0;
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1500);
+  }
+
+  // The textarea grows with its text instead of scrolling, like a page.
+  function autosize() {
+    input.style.height = 'auto';
+    input.style.height = input.scrollHeight + 2 + 'px';
+  }
 
   function load() {
     try {
@@ -37,7 +51,7 @@
 
   function save() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ text: input.value, joinVowels: joinVowels.checked }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ text: input.value, joinOneLetter: joinVowels.checked }));
     } catch (e) {
       // Storage unavailable (private mode, file:// in some browsers) — nothing to persist.
     }
@@ -72,6 +86,7 @@
       word.append(toNode(part));
     }
     output.replaceChildren(fragment);
+    autosize();
     save();
   }
 
@@ -86,22 +101,19 @@
       document.execCommand('copy');
       scratch.remove();
     }
-    copyButton.textContent = 'Zkopírováno';
-    setTimeout(() => (copyButton.textContent = 'Kopírovat'), 1500);
+    showToast('Zkopírováno');
   }
 
   const saved = load();
   input.value = saved ? saved.text : SAMPLE;
-  joinVowels.checked = Boolean(saved && saved.joinVowels);
+  // On by default. Stored as joinOneLetter (not the old joinVowels, which defaulted off), so earlier visitors get the new default.
+  joinVowels.checked = !saved || saved.joinOneLetter !== false;
 
   input.addEventListener('input', render);
   joinVowels.addEventListener('change', render);
   copyButton.addEventListener('click', copy);
-  clearButton.addEventListener('click', () => {
-    input.value = '';
-    render();
-    input.focus();
-  });
+
+  window.addEventListener('resize', autosize);
 
   render();
 

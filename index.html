@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Slabikovač</title>
     <meta name="description" content="Rozdělí český text na slabiky a připojí neslabičné předložky k následujícímu slovu." />
-    <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5efe2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1b1814" media="(prefers-color-scheme: dark)" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="icons/logo.svg" />
     <link rel="icon" type="image/png" href="icons/icon-192.png" />
@@ -14,38 +14,38 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header class="top">
-      <img class="logo" src="icons/logo.svg" width="56" height="56" alt="" />
-      <div>
-        <h1>Slabikovač</h1>
-        <p class="lead">Rozdělí český text na slabiky. Neslabičné předložky k, s, v, z připojí k následujícímu slovu znakem +.</p>
-      </div>
+    <a class="skip" href="#output">Přeskočit na slabiky</a>
+    <header>
+      <h1>Slabikovač</h1>
+      <p class="tagline">Rozdělí český text na slabiky.</p>
+      <p class="fleuron" aria-hidden="true">❦</p>
     </header>
 
     <main class="panes">
-      <section class="pane">
+      <section class="pane pane-in">
         <div class="pane-head">
           <label for="input">Text</label>
-          <button type="button" id="clear" class="btn-ghost">Vymazat</button>
         </div>
-        <textarea id="input" spellcheck="false" placeholder="Napište nebo vložte český text…"></textarea>
+        <textarea id="input" spellcheck="false" rows="6" placeholder="Napište nebo vložte český text…"></textarea>
       </section>
 
-      <section class="pane">
+      <div class="options">
+        <label class="check">
+          <input type="checkbox" id="join-vowels" checked />
+          připojovat i jednopísmenná slova o, u, a, i
+        </label>
+      </div>
+
+      <section class="pane pane-out">
         <div class="pane-head">
           <span id="output-label">Slabiky</span>
-          <button type="button" id="copy" class="btn">Kopírovat</button>
+          <button type="button" id="copy" class="btn">kopírovat</button>
         </div>
-        <div id="output" class="output" role="status" aria-live="polite" aria-labelledby="output-label"></div>
+        <div id="output" class="output" role="status" aria-live="polite" aria-labelledby="output-label" tabindex="-1"></div>
       </section>
     </main>
 
-    <footer class="options">
-      <label class="check">
-        <input type="checkbox" id="join-vowels" />
-        Připojovat i jednopísmenná slova o, u, a, i
-      </label>
-    </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <script src="syllabify.js"></script>
     <script src="app.js"></script>

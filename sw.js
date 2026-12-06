@@ -1,5 +1,5 @@
 // Bump when the list of precached files changes.
-const CACHE = 'sylab-v1';
+const CACHE = 'sylab-v2';
 
 const ASSETS = [
   './',
@@ -13,6 +13,10 @@ const ASSETS = [
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
+  './fonts/courier-prime-400-latin.woff2',
+  './fonts/courier-prime-400-latin-ext.woff2',
+  './fonts/courier-prime-700-latin.woff2',
+  './fonts/courier-prime-700-latin-ext.woff2',
 ];
 
 self.addEventListener('install', (event) => {

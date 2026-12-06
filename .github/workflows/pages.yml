@@ -27,7 +27,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html style.css app.js syllabify.js sw.js manifest.webmanifest _site/
-          cp -r icons _site/
+          cp -r icons fonts _site/
 
       - uses: actions/configure-pages@v6
 

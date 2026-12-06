@@ -41,3 +41,9 @@ and add it to the "Assemble site" step of the workflow.
 
 `icons/logo.svg` (rounded) and `icons/logo-maskable.svg` (full-bleed, for Android/iOS) are the
 sources; the PNG icons are rendered from them at 512 px and scaled down (192 px, 180 px).
+
+## Font
+
+The text panes use [Courier Prime](https://github.com/quoteunquoteapps/CourierPrime)
+(SIL Open Font License 1.1, [fonts/OFL.txt](fonts/OFL.txt)), self-hosted in `fonts/` so it works
+offline. The woff2 files are Google Fonts' latin and latin-ext subsets, regular and bold.
